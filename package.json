@@ -1,0 +1,27 @@
+{
+    "name": "devcontainers",
+    "version": "0.0.0",
+    "description": "Uma coleção de containers docker para desenvolvimento",
+    "license": "MIT",
+    "type": "module",
+    "scripts": {
+        "fmt": "oxfmt",
+        "renovate": "LOG_LEVEL=debug renovate --platform=local"
+    },
+    "devDependencies": {
+        "@types/node": "catalog:",
+        "oxfmt": "catalog:",
+        "renovate": "catalog:"
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.25.1",
+            "onFail": "download"
+        }
+    },
+    "engines": {
+        "node": ">=26.13.1"
+    },
+    "packageManager": "pnpm@12.25.1"
+}

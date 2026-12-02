@@ -1,0 +1,55 @@
+# Git-Cliff: https://git-cliff.org/docs/configuration
+
+# [remote.github]
+# owner = 'yur1freitas'
+# repo = 'devcontainers'
+
+[changelog]
+# Tera Syntax: https://keats.github.io/tera/#templates
+body = """ 
+{# Breaking changes agrupadas #}\
+
+{% set breaking = commits | filter(attribute="breaking", value=true) %}\
+{% if breaking | length > 0 %}
+    ### 💥 Breaking Changes
+    {% for commit in breaking %}
+        - [{{ commit.id | truncate(length=7, end="") }}]($REPO/commit/{{ commit.id }}){{ " " }}\
+            {% if commit.scope %}**{{ commit.scope }}:** {% endif %}\
+            {{ commit.message }}\
+    {% endfor %}
+{% endif %}\
+ 
+{# Demais commits #}\
+
+{% set others = commits | filter(attribute="breaking", value=false) %}\
+{% for group, commits in others | group_by(attribute="group") %}
+    ### {{ group | striptags | trim | upper_first }}
+    {% for commit in commits %}
+        - [{{ commit.id | truncate(length=7, end="") }}]($REPO/commit/{{ commit.id }}){{ " " }}\
+            {% if commit.scope %}**{{ commit.scope }}:** {% endif %}\
+            {{ commit.message }}\
+    {% endfor %}
+{% endfor %}
+"""
+
+trim = true
+postprocessors = [
+    { pattern = '\$REPO', replace = "https://github.com/yur1freitas/devcontainers" }
+]
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+require_conventional = false
+protect_breaking_commits = true
+sort_commits = "newest"
+
+commit_parsers = [
+    { message = "^feat", group = "<!-- 0 -->✨ Features" },
+    { message = "^fix", group = "<!-- 1 -->🐞 Bug Fixes" },
+    { message = "^perf", group = "<!-- 3 -->⚡ Performance" },
+    { message = "^doc", group = "<!-- 4 -->📚 Documentação" },
+    { body = ".*security", group = "<!-- 7 -->🛡️ Segurança" },
+    { message = "^chore(deps)", group = "<!-- 8 -->📦 Dependências" },
+    { message = ".*", skip = true }
+]

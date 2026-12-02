@@ -1,0 +1,88 @@
+# Gatilho: push de tag no formato <imagem>/<versão>[-<n>] (e.g. base/2026.12.0)
+# <imagem> precisa existir como diretório em src/<imagem>/
+
+name: Build, Deploy Docker Container and Release
+
+on:
+    workflow_dispatch:
+    push:
+        tags:
+            - '*/*'
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            packages: write
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0 # git-cliff precisa de todo o histórico e das tags
+
+            - name: Build Date
+              id: date
+              run: echo "value=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+            - name: Parse Tag
+              id: tag
+              env:
+                  TAG: ${{ github.ref_name }}
+                  OWNER: ${{ github.repository_owner }}
+              run: |
+                  name="${TAG%%/*}"
+                  version="${TAG#*/}"
+                  [ -d "src/${name}" ] || { echo "::error::src/${name} não existe"; exit 1; }
+                  echo "name=${name,,}" >> "$GITHUB_OUTPUT"
+                  echo "version=${version}" >> "$GITHUB_OUTPUT"
+                  echo "owner=${OWNER,,}" >> "$GITHUB_OUTPUT"
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v4
+
+            - name: Log in to Container Registry
+              uses: docker/login-action@v4
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Build and Push
+              uses: docker/build-push-action@v7
+              with:
+                  context: ./src/${{ steps.tag.outputs.name }}/
+                  file: ./src/${{ steps.tag.outputs.name }}/Dockerfile
+                  push: true
+                  tags: |
+                      ghcr.io/${{ steps.tag.outputs.owner }}/devcontainers-${{ steps.tag.outputs.name }}:latest
+                      ghcr.io/${{ steps.tag.outputs.owner }}/devcontainers-${{ steps.tag.outputs.name }}:${{ steps.tag.outputs.version }}
+                  build-args: |
+                      IMAGE_VERSION=${{ steps.tag.outputs.version }}
+                      VCS_REF=${{ github.sha }}
+                      BUILD_DATE=${{ steps.date.outputs.value }}
+
+            - name: Release Notes
+              id: cliff
+              uses: orhun/git-cliff-action@v4
+              with:
+                  config: cliff.toml
+                  args: --latest --strip header
+              env:
+                  # Só considera tags desta imagem para achar a "versão anterior"
+                  GIT_CLIFF_TAG_PATTERN: ^${{ steps.tag.outputs.name }}/
+                  # Só considera commits que mexeram nesta imagem
+                  GIT_CLIFF_INCLUDE_PATH: src/${{ steps.tag.outputs.name }}/**
+
+            - name: Create GitHub Release
+              id: release
+              uses: softprops/action-gh-release@v3
+              with:
+                  tag_name: ${{ github.ref_name }}
+                  name: devcontainers-${{ steps.tag.outputs.name }} ${{ steps.tag.outputs.version }}
+                  body: ${{ steps.cliff.outputs.content }}
+                  draft: false
+                  prerelease: false
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

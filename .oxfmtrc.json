@@ -1,0 +1,13 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "astro": true,
+    "semi": false,
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "quoteProps": "consistent",
+    "tabWidth": 4,
+    "printWidth": 80,
+    "endOfLine": "lf",
+    "trailingComma": "none",
+    "ignorePatterns": ["*-lock.{yaml,json}"]
+}

@@ -1,0 +1,161 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:best-practices"],
+    "schedule": ["at any time"],
+    "dependencyDashboard": {
+        "enabled": true
+    },
+    "packageRules": [
+        {
+            "matchPackageNames": [
+                "node",
+                "actions/node-versions",
+                "@types/node"
+            ],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "node (non-major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": [
+                "node",
+                "actions/node-versions",
+                "@types/node"
+            ],
+            "matchUpdateTypes": ["major"],
+            "groupName": "node (major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "dependencyDashboardApproval": true,
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["pnpm"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "pnpm (non-major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["pnpm"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "pnpm (major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "dependencyDashboardApproval": true,
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["git-cliff"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "cliff (non-major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["git-cliff"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "cliff (major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "dependencyDashboardApproval": true,
+            "enabled": true
+        },
+        {
+            "matchDepTypes": ["engines"],
+            "matchPackageNames": ["node"],
+            "rangeStrategy": "bump",
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["debian"],
+            "matchUpdateTypes": ["digest"],
+            "matchManagers": ["dockerfile"],
+            "matchDatasources": ["docker"],
+            "groupName": "debian",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["ghcr.io/jdx/mise"],
+            "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+            "groupName": "mise (debian)",
+            "matchManagers": ["dockerfile"],
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": [
+                "actions/checkout",
+                "orhun/git-cliff-action",
+                "softprops/action-gh-release",
+                "docker/login-action",
+                "docker/build-push-action",
+                "docker/setup-buildx-action"
+            ],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "github-actions (non-major)",
+            "matchManagers": ["github-actions"],
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": [
+                "actions/checkout",
+                "orhun/git-cliff-action",
+                "softprops/action-gh-release",
+                "docker/login-action",
+                "docker/build-push-action",
+                "docker/setup-buildx-action"
+            ],
+            "matchUpdateTypes": ["major"],
+            "matchManagers": ["github-actions"],
+            "groupName": "github-actions (major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "dependencyDashboardApproval": true,
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["oxfmt", "renovate"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "npm deps (non-major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["oxfmt", "renovate"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "npm deps (major)",
+            "labels": ["⚙️ chore", "📦 deps"],
+            "enabled": true
+        },
+        {
+            "matchFileNames": ["pnpm-workspace.yaml"],
+            "rangeStrategy": "bump",
+            "enabled": true
+        },
+        {
+            "matchPackageNames": [
+                "!ghcr.io/jdx/mise",
+                "!debian",
+                "!node",
+                "!pnpm",
+                "!oxfmt",
+                "!renovate",
+                "!@types/node",
+                "!git-cliff",
+                "!orhun/git-cliff-action",
+                "!softprops/action-gh-release",
+                "!actions/checkout",
+                "!docker/login-action",
+                "!docker/build-push-action",
+                "!docker/setup-buildx-action"
+            ],
+            "enabled": false
+        }
+    ],
+    "lockFileMaintenance": {
+        "enabled": true,
+        "labels": ["⚙️ chore", "📦 deps"],
+        "commitMessagePrefix": "chore(deps):",
+        "commitMessageAction": "lock file maintenance"
+    }
+}

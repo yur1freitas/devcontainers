@@ -1,0 +1,11 @@
+catalogMode: prefer
+catalog:
+    oxfmt: ^0.81.0
+    renovate: ^45.6.3
+    '@types/node': ^26.6.11
+
+allowBuilds:
+    core-js-pure: true
+    dtrace-provider: true
+    protobufjs: true
+    re2: true
