@@ -22,7 +22,7 @@ ENV TZ=UTC \
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-    sudo-rs less vim git starship bash-completion build-essential \
+    sudo-rs less vim git starship bash-completion build-essential ca-certificates \
     && apt-get distclean
 
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
