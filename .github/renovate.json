@@ -5,6 +5,8 @@
     "dependencyDashboard": {
         "enabled": true
     },
+    "commitMessagePrefix": "chore(deps):",
+    "commitMessageAction": "update",
     "packageRules": [
         {
             "matchPackageNames": [
