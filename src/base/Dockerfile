@@ -34,7 +34,7 @@ RUN --mount=type=bind,source=setup.sh,target=/tmp/setup.sh \
 USER ${USER_NAME}
 WORKDIR ${USER_HOME}
 
-ARG IMAGE_VERSION=2026.12.0
+ARG IMAGE_VERSION=2026.12.1
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
 LABEL org.opencontainers.image.authors="Yuri Freitas <https://github.com/yur1freitas>" \
