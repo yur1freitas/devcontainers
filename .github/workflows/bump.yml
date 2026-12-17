@@ -1,0 +1,46 @@
+name: Bump Version
+
+on:
+    workflow_dispatch:
+        inputs:
+            name:
+                description: 'Nome do container'
+                required: true
+                type: choice
+                options:
+                    - base
+
+concurrency:
+    group: bump-version
+    cancel-in-progress: false
+
+jobs:
+    bump:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: write
+        env:
+            NAME: ${{ inputs.name }}
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: main
+
+            - name: Bump Version
+              run: |
+                  bash scripts/bump-version.sh "$NAME"
+
+            - name: Commit, Tag and Push
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+                  bash scripts/commit-version.sh $NAME
+
+                  version=$(bash scripts/get-version.sh $NAME)
+                  tag="$NAME/$version"
+
+                  git push --atomic origin HEAD:main "refs/tags/$tag"

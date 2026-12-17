@@ -32,3 +32,11 @@ docker buildx build "./src/{{ usage.name }}/" \
 [tasks.renovate]
 description = 'Run Renovate locally for testing'
 run = "rm renovate.log && LOG_LEVEL=debug pnpm renovate >> renovate.log"
+
+
+[tasks.version]
+description = 'Get version of Dockerfile'
+usage = '''
+arg "<name>" help="Dockerfile name (e.g. base)"
+'''
+run = "bash scripts/get-version.sh {{ usage.name }}"
