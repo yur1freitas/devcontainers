@@ -9,6 +9,41 @@ check_filepath() {
     fi 
 } 
 
+check_version() {
+    if [ -z "$version" ]; then
+        printf '%s\n' "A versão não pode ser vazia: $version" >&2
+        exit 1
+    fi
+
+    re="^${VERSION_PATTERN}$"
+
+    if [[ ! $version =~ $re ]]; then
+        printf '%s\n' "A versão é inválida: $version" >&2
+        exit 1
+    fi
+}
+
+bump_version() { 
+    version="$1"
+
+    check_version $version
+
+    IFS=. read -r year month build <<< "$version"
+    
+    y=$(date +%Y)
+    m=$(date +%m)
+    
+    if (( 10#$year == y && 10#$month == 10#$m )); then
+      build=$((10#$build + 1))
+    else
+      build=0
+    fi
+    
+    new="$y.$m.$build"
+
+    printf $new
+}
+
 get_dockerfile_path() {
     name="$1"
 
@@ -30,4 +65,17 @@ get_dockerfile_version() {
     fi
     
     printf "$version"
+}
+
+set_dockerfile_version() {
+    filepath="$1"
+    version="$2"
+
+    check_filepath $filepath
+    check_version $version
+    
+    sed -i.bak -E "s/^(ARG IMAGE_VERSION=)($VERSION_PATTERN)/\1$version/" "$filepath"
+    rm "$filepath.bak"
+
+    printf $version
 }
