@@ -72,7 +72,7 @@
             "matchUpdateTypes": ["digest"],
             "matchManagers": ["dockerfile"],
             "matchDatasources": ["docker"],
-            "matchFileNames": ["./src/**/Dockerfile"],
+            "matchFileNames": ["src/**/Dockerfile"],
             "groupName": "debian",
             "enabled": true
         },
@@ -80,7 +80,7 @@
             "matchPackageNames": ["ghcr.io/jdx/mise"],
             "matchUpdateTypes": ["major", "minor", "patch", "digest"],
             "matchManagers": ["dockerfile"],
-            "matchFileNames": ["./src/**/Dockerfile"],
+            "matchFileNames": ["src/**/Dockerfile"],
             "groupName": "mise (debian)",
             "enabled": true
         },
@@ -135,7 +135,7 @@
             "enabled": true
         },
         {
-            "matchFileNames": ["./src/**/Dockerfile"],
+            "matchFileNames": ["src/**/Dockerfile"],
             "commitMessagePrefix": "chore(docker,deps):",
             "labels": ["🐋 docker", "⚙️ chore", "📦 deps"]
         },
