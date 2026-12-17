@@ -50,6 +50,6 @@ commit_parsers = [
     { message = "^perf", group = "<!-- 3 -->⚡ Performance" },
     { message = "^doc", group = "<!-- 4 -->📚 Documentação" },
     { body = ".*security", group = "<!-- 7 -->🛡️ Segurança" },
-    { message = "^chore(deps)", group = "<!-- 8 -->📦 Dependências" },
+    { message = '^chore\(docker,deps\)', group = "<!-- 8 -->📦 Dependências" },
     { message = ".*", skip = true }
 ]
