@@ -72,16 +72,16 @@
             "matchUpdateTypes": ["digest"],
             "matchManagers": ["dockerfile"],
             "matchDatasources": ["docker"],
+            "matchFileNames": ["./src/**/Dockerfile"],
             "groupName": "debian",
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
             "matchPackageNames": ["ghcr.io/jdx/mise"],
             "matchUpdateTypes": ["major", "minor", "patch", "digest"],
-            "groupName": "mise (debian)",
             "matchManagers": ["dockerfile"],
-            "labels": ["⚙️ chore", "📦 deps"],
+            "matchFileNames": ["./src/**/Dockerfile"],
+            "groupName": "mise (debian)",
             "enabled": true
         },
         {
@@ -133,6 +133,11 @@
             "matchFileNames": ["pnpm-workspace.yaml"],
             "rangeStrategy": "bump",
             "enabled": true
+        },
+        {
+            "matchFileNames": ["./src/**/Dockerfile"],
+            "commitMessagePrefix": "chore(docker,deps):",
+            "labels": ["🐋 docker", "⚙️ chore", "📦 deps"]
         },
         {
             "matchPackageNames": [
