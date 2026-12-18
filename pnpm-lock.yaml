@@ -190,7 +190,7 @@ catalogs:
       specifier: ^0.83.0
       version: 0.83.0
     renovate:
-      specifier: ^45.35.1
+      specifier: ^45.38.0
       version: 45.39.1
 
 importers:

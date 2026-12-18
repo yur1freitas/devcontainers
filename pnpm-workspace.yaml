@@ -1,7 +1,7 @@
 catalogMode: prefer
 catalog:
     oxfmt: ^0.83.0
-    renovate: ^45.35.1
+    renovate: ^45.38.0
     '@types/node': ^26.6.12
 
 allowBuilds:
