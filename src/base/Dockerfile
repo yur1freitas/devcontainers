@@ -3,7 +3,7 @@
 ARG MISE_VERSION=2026.12.10-debian@sha256:322d390f9284732c4388983676219458ba15a19b608d80b66d4a0d5af026b0a4
 FROM ghcr.io/jdx/mise:${MISE_VERSION} AS mise
 
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS base
 
 ARG USER_NAME=dev
 ARG USER_UID=1000
