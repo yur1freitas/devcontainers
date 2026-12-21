@@ -19,7 +19,6 @@
             "matchPackageNames": ["node", "@types/node"],
             "matchUpdateTypes": ["major"],
             "groupName": "node (major)",
-            "dependencyDashboardApproval": true,
             "enabled": true
         },
         {
@@ -32,7 +31,6 @@
             "matchPackageNames": ["pnpm"],
             "matchUpdateTypes": ["major"],
             "groupName": "pnpm (major)",
-            "dependencyDashboardApproval": true,
             "enabled": true
         },
         {
@@ -45,7 +43,6 @@
             "matchPackageNames": ["git-cliff"],
             "matchUpdateTypes": ["major"],
             "groupName": "cliff (major)",
-            "dependencyDashboardApproval": true,
             "enabled": true
         },
         {
@@ -97,7 +94,6 @@
             "matchUpdateTypes": ["major"],
             "matchManagers": ["github-actions"],
             "groupName": "github-actions (major)",
-            "dependencyDashboardApproval": true,
             "enabled": true
         },
         {
@@ -121,6 +117,10 @@
             "matchFileNames": ["src/**/Dockerfile"],
             "commitMessagePrefix": "chore(docker,deps):",
             "labels": ["🐋 docker", "⚙️ chore", "📦 deps"]
+        },
+        {
+            "matchUpdateTypes": ["major"],
+            "dependencyDashboardApproval": true
         },
         {
             "matchPackageNames": [
