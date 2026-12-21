@@ -152,7 +152,6 @@
     ],
     "lockFileMaintenance": {
         "enabled": true,
-        "commitMessagePrefix": "chore(deps):",
         "commitMessageAction": "lock file maintenance"
     }
 }
