@@ -8,6 +8,10 @@
     "labels": ["⚙️ chore", "📦 deps"],
     "commitMessagePrefix": "chore(deps):",
     "commitMessageAction": "update",
+    "lockFileMaintenance": {
+        "commitMessageAction": "lock file maintenance",
+        "enabled": true
+    },
     "packageRules": [
         {
             "matchPackageNames": ["*"],
@@ -139,9 +143,5 @@
             "matchUpdateTypes": ["major"],
             "dependencyDashboardApproval": true
         }
-    ],
-    "lockFileMaintenance": {
-        "commitMessageAction": "lock file maintenance",
-        "enabled": true
-    }
+    ]
 }
