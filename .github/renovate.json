@@ -5,6 +5,7 @@
     "dependencyDashboard": {
         "enabled": true
     },
+    "labels": ["⚙️ chore", "📦 deps"],
     "commitMessagePrefix": "chore(deps):",
     "commitMessageAction": "update",
     "packageRules": [
@@ -16,7 +17,6 @@
             ],
             "matchUpdateTypes": ["minor", "patch"],
             "groupName": "node (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
@@ -27,7 +27,6 @@
             ],
             "matchUpdateTypes": ["major"],
             "groupName": "node (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "dependencyDashboardApproval": true,
             "enabled": true
         },
@@ -35,14 +34,12 @@
             "matchPackageNames": ["pnpm"],
             "matchUpdateTypes": ["minor", "patch"],
             "groupName": "pnpm (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
             "matchPackageNames": ["pnpm"],
             "matchUpdateTypes": ["major"],
             "groupName": "pnpm (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "dependencyDashboardApproval": true,
             "enabled": true
         },
@@ -50,14 +47,12 @@
             "matchPackageNames": ["git-cliff"],
             "matchUpdateTypes": ["minor", "patch"],
             "groupName": "cliff (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
             "matchPackageNames": ["git-cliff"],
             "matchUpdateTypes": ["major"],
             "groupName": "cliff (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "dependencyDashboardApproval": true,
             "enabled": true
         },
@@ -96,7 +91,6 @@
             "matchUpdateTypes": ["minor", "patch"],
             "groupName": "github-actions (non-major)",
             "matchManagers": ["github-actions"],
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
@@ -111,7 +105,6 @@
             "matchUpdateTypes": ["major"],
             "matchManagers": ["github-actions"],
             "groupName": "github-actions (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "dependencyDashboardApproval": true,
             "enabled": true
         },
@@ -119,14 +112,12 @@
             "matchPackageNames": ["oxfmt", "renovate"],
             "matchUpdateTypes": ["minor", "patch"],
             "groupName": "npm deps (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
             "matchPackageNames": ["oxfmt", "renovate"],
             "matchUpdateTypes": ["major"],
             "groupName": "npm deps (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
             "enabled": true
         },
         {
@@ -161,7 +152,6 @@
     ],
     "lockFileMaintenance": {
         "enabled": true,
-        "labels": ["⚙️ chore", "📦 deps"],
         "commitMessagePrefix": "chore(deps):",
         "commitMessageAction": "lock file maintenance"
     }
