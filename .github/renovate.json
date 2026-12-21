@@ -10,21 +10,13 @@
     "commitMessageAction": "update",
     "packageRules": [
         {
-            "matchPackageNames": [
-                "node",
-                "actions/node-versions",
-                "@types/node"
-            ],
+            "matchPackageNames": ["node", "@types/node"],
             "matchUpdateTypes": ["minor", "patch"],
             "groupName": "node (non-major)",
             "enabled": true
         },
         {
-            "matchPackageNames": [
-                "node",
-                "actions/node-versions",
-                "@types/node"
-            ],
+            "matchPackageNames": ["node", "@types/node"],
             "matchUpdateTypes": ["major"],
             "groupName": "node (major)",
             "dependencyDashboardApproval": true,
