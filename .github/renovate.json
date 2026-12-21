@@ -126,7 +126,7 @@
         {
             "matchFileNames": ["src/**/Dockerfile"],
             "commitMessagePrefix": "chore(docker,deps):",
-            "labels": ["🐋 docker", "⚙️ chore", "📦 deps"]
+            "addLabels": ["🐋 docker"]
         },
         {
             "matchDepTypes": ["engines"],
