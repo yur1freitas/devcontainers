@@ -5,61 +5,128 @@
     "dependencyDashboard": {
         "enabled": true
     },
+    "labels": ["⚙️ chore", "📦 deps"],
     "commitMessagePrefix": "chore(deps):",
     "commitMessageAction": "update",
+    "lockFileMaintenance": {
+        "commitMessageAction": "lock file maintenance",
+        "enabled": true
+    },
     "packageRules": [
         {
-            "matchPackageNames": [
-                "node",
-                "actions/node-versions",
-                "@types/node"
-            ],
-            "matchUpdateTypes": ["minor", "patch"],
-            "groupName": "node (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
+            "matchPackageNames": ["*"],
+            "enabled": false
+        },
+        {
+            "matchManagers": ["dockerfile"],
+            "matchPackageNames": ["debian", "ghcr.io/jdx/mise"],
             "enabled": true
         },
         {
-            "matchPackageNames": [
-                "node",
-                "actions/node-versions",
-                "@types/node"
-            ],
-            "matchUpdateTypes": ["major"],
-            "groupName": "node (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "dependencyDashboardApproval": true,
+            "matchManagers": ["mise"],
+            "matchPackageNames": ["node", "pnpm", "git-cliff"],
             "enabled": true
+        },
+        {
+            "matchManagers": ["npm"],
+            "matchPackageNames": ["@types/node", "oxfmt", "renovate"],
+            "enabled": true
+        },
+        {
+            "matchManagers": "github-actions",
+            "matchPackageNames": [
+                "actions/checkout",
+                "orhun/git-cliff-action",
+                "softprops/action-gh-release",
+                "docker/login-action",
+                "docker/build-push-action",
+                "docker/setup-buildx-action"
+            ],
+            "enabled": true
+        },
+        {
+            "matchPackageNames": ["node", "@types/node"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "node (non-major)"
+        },
+        {
+            "matchPackageNames": ["node", "@types/node"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "node (major)"
         },
         {
             "matchPackageNames": ["pnpm"],
             "matchUpdateTypes": ["minor", "patch"],
-            "groupName": "pnpm (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "enabled": true
+            "groupName": "pnpm (non-major)"
         },
         {
             "matchPackageNames": ["pnpm"],
             "matchUpdateTypes": ["major"],
-            "groupName": "pnpm (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "dependencyDashboardApproval": true,
-            "enabled": true
+            "groupName": "pnpm (major)"
         },
         {
             "matchPackageNames": ["git-cliff"],
             "matchUpdateTypes": ["minor", "patch"],
-            "groupName": "cliff (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "enabled": true
+            "groupName": "cliff (non-major)"
         },
         {
             "matchPackageNames": ["git-cliff"],
             "matchUpdateTypes": ["major"],
-            "groupName": "cliff (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "dependencyDashboardApproval": true,
-            "enabled": true
+            "groupName": "cliff (major)"
+        },
+        {
+            "matchPackageNames": ["debian"],
+            "matchUpdateTypes": ["digest"],
+            "matchManagers": ["dockerfile"],
+            "matchDatasources": ["docker"],
+            "matchFileNames": ["src/**/Dockerfile"],
+            "groupName": "debian"
+        },
+        {
+            "matchPackageNames": ["ghcr.io/jdx/mise"],
+            "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+            "matchManagers": ["dockerfile"],
+            "matchFileNames": ["src/**/Dockerfile"],
+            "groupName": "mise (debian)"
+        },
+        {
+            "matchPackageNames": [
+                "actions/checkout",
+                "orhun/git-cliff-action",
+                "softprops/action-gh-release",
+                "docker/login-action",
+                "docker/build-push-action",
+                "docker/setup-buildx-action"
+            ],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "github-actions (non-major)"
+        },
+        {
+            "matchPackageNames": [
+                "actions/checkout",
+                "orhun/git-cliff-action",
+                "softprops/action-gh-release",
+                "docker/login-action",
+                "docker/build-push-action",
+                "docker/setup-buildx-action"
+            ],
+            "matchUpdateTypes": ["major"],
+            "groupName": "github-actions (major)"
+        },
+        {
+            "matchPackageNames": ["oxfmt", "renovate"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "npm deps (non-major)"
+        },
+        {
+            "matchPackageNames": ["oxfmt", "renovate"],
+            "matchUpdateTypes": ["major"],
+            "groupName": "npm deps (major)"
+        },
+        {
+            "matchFileNames": ["src/**/Dockerfile"],
+            "commitMessagePrefix": "chore(docker,deps):",
+            "addLabels": ["🐋 docker"]
         },
         {
             "matchDepTypes": ["engines"],
@@ -68,101 +135,13 @@
             "enabled": true
         },
         {
-            "matchPackageNames": ["debian"],
-            "matchUpdateTypes": ["digest"],
-            "matchManagers": ["dockerfile"],
-            "matchDatasources": ["docker"],
-            "matchFileNames": ["src/**/Dockerfile"],
-            "groupName": "debian",
-            "enabled": true
-        },
-        {
-            "matchPackageNames": ["ghcr.io/jdx/mise"],
-            "matchUpdateTypes": ["major", "minor", "patch", "digest"],
-            "matchManagers": ["dockerfile"],
-            "matchFileNames": ["src/**/Dockerfile"],
-            "groupName": "mise (debian)",
-            "enabled": true
-        },
-        {
-            "matchPackageNames": [
-                "actions/checkout",
-                "orhun/git-cliff-action",
-                "softprops/action-gh-release",
-                "docker/login-action",
-                "docker/build-push-action",
-                "docker/setup-buildx-action"
-            ],
-            "matchUpdateTypes": ["minor", "patch"],
-            "groupName": "github-actions (non-major)",
-            "matchManagers": ["github-actions"],
-            "labels": ["⚙️ chore", "📦 deps"],
-            "enabled": true
-        },
-        {
-            "matchPackageNames": [
-                "actions/checkout",
-                "orhun/git-cliff-action",
-                "softprops/action-gh-release",
-                "docker/login-action",
-                "docker/build-push-action",
-                "docker/setup-buildx-action"
-            ],
-            "matchUpdateTypes": ["major"],
-            "matchManagers": ["github-actions"],
-            "groupName": "github-actions (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "dependencyDashboardApproval": true,
-            "enabled": true
-        },
-        {
-            "matchPackageNames": ["oxfmt", "renovate"],
-            "matchUpdateTypes": ["minor", "patch"],
-            "groupName": "npm deps (non-major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "enabled": true
-        },
-        {
-            "matchPackageNames": ["oxfmt", "renovate"],
-            "matchUpdateTypes": ["major"],
-            "groupName": "npm deps (major)",
-            "labels": ["⚙️ chore", "📦 deps"],
-            "enabled": true
-        },
-        {
             "matchFileNames": ["pnpm-workspace.yaml"],
             "rangeStrategy": "bump",
             "enabled": true
         },
         {
-            "matchFileNames": ["src/**/Dockerfile"],
-            "commitMessagePrefix": "chore(docker,deps):",
-            "labels": ["🐋 docker", "⚙️ chore", "📦 deps"]
-        },
-        {
-            "matchPackageNames": [
-                "!ghcr.io/jdx/mise",
-                "!debian",
-                "!node",
-                "!pnpm",
-                "!oxfmt",
-                "!renovate",
-                "!@types/node",
-                "!git-cliff",
-                "!orhun/git-cliff-action",
-                "!softprops/action-gh-release",
-                "!actions/checkout",
-                "!docker/login-action",
-                "!docker/build-push-action",
-                "!docker/setup-buildx-action"
-            ],
-            "enabled": false
+            "matchUpdateTypes": ["major"],
+            "dependencyDashboardApproval": true
         }
-    ],
-    "lockFileMaintenance": {
-        "enabled": true,
-        "labels": ["⚙️ chore", "📦 deps"],
-        "commitMessagePrefix": "chore(deps):",
-        "commitMessageAction": "lock file maintenance"
-    }
+    ]
 }
