@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG MISE_VERSION=2026.12.15-debian@sha256:e6f6997b8df5a28acc2038182023fe3c8e4f2662adca6364273dad9686f69690
+ARG MISE_VERSION=2026.12.19-debian@sha256:f6de56e25a9d34c087a78ab53a4832c6aded259fe48a5763d6d9da5771902ee1
 FROM ghcr.io/jdx/mise:${MISE_VERSION} AS mise
 
 FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS base
